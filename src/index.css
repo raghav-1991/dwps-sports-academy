@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gap: 2.5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-chalk text-ink font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #006335;
+    color: #fff;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-tightest;
+  }
+
+  /* Visible keyboard focus for accessibility */
+  :focus-visible {
+    outline: 2px solid #006335;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* The "pitch line" — the recurring field-marking motif */
+  .pitch-line {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 6px,
+      rgba(255, 255, 255, 0.12) 6px,
+      rgba(255, 255, 255, 0.12) 7px
+    );
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-pitch-500;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-stroke-pitch {
+    -webkit-text-stroke: 1.5px #006335;
+    color: transparent;
+  }
+  .bg-grid-pitch {
+    background-image:
+      linear-gradient(to right, rgba(6, 47, 26, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(6, 47, 26, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Marquee helper */
+.marquee-track {
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+.marquee-group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Border Beam Panel (animated conic-gradient border) */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.beam-panel { isolation: isolate; }
+.beam-ring {
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 300deg,
+    var(--beam-from, #7ee01f) 332deg,
+    var(--beam-to, #006335) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: beam-spin var(--beam-dur, 9s) linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+}
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .beam-ring { animation: none; opacity: 0.35; }
+}
