@@ -1,0 +1,27 @@
+# Dependencies — must never be committed. Installing on Windows writes
+# platform-specific binaries (@rollup/rollup-win32-*, @esbuild/win32-x64);
+# if those reach the repo, Vercel's Linux build fails resolving the
+# corresponding linux-x64 optional dependency.
+node_modules/
+
+# Build output — Vercel produces this itself
+dist/
+.vercel/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
